@@ -143,7 +143,7 @@ Do this:
 // src/content/business.ts
 export const business = {
   name: "Parcello Georgia",
-  phone: { display: "551 23 15 19", tel: "+995551231519" },
+  phone: { display: "+995 544 406 618", tel: "+995544406618" },
   deliveryDays: null, // TODO: awaiting business — do not render a range
   pricing: { rates: [{ id: "poland", perKg: 15 } /* … */] }, // only rates the business gave; see hard rule #2
 } as const;
@@ -165,7 +165,7 @@ The only verified facts so far. Everything else is an open question (`docs/OPEN-
 | Fact | Value |
 |---|---|
 | Business name | Parcello Georgia |
-| Phone | `551 23 15 19` → `tel:+995551231519` |
+| Phone | `+995 544 406 618` → `tel:+995544406618` (changed 2026-11-29; was 551 23 15 19) |
 | Pricing model | **Per kg, in GEL**, for the 26 destinations in `business.pricing.rates` (supplied 2026-10-08; Romania added 2026-10-15, Italy and Spain 2026-10-27, Croatia 2026-11-10, Luxembourg 2026-11-17, Malta 2026-11-20; every priced destination has a country page), shown on `/prices` and the matching country pages. Every other destination is quoted on request. |
 | Coverage | **All of Europe.** Poland, Germany, France, Hungary, Bulgaria, Czechia, Slovakia, the Netherlands, Finland, Sweden, Portugal, Lithuania, Latvia, Estonia, Austria, Belgium, Romania, Ireland, Denmark, Greece, Spain, Croatia, Italy, Great Britain, Luxembourg and Malta are *priority* destinations and SEO targets — not the limit of the service. Never write copy implying only those twenty-six are served. (Italy was dropped as a priority destination on 2026-09-08 and restored, with a new page, on 2026-11-17; the Netherlands was added on 2026-09-12, Finland and Sweden on 2026-09-29, Portugal on 2026-10-08, Lithuania, Latvia and Estonia on 2026-10-09, Austria, Belgium and Romania on 2026-10-15, Ireland and Denmark on 2026-10-27, Greece on 2026-10-28, Spain on 2026-11-01, Croatia on 2026-11-10, Great Britain and Luxembourg on 2026-11-17, and Malta on 2026-11-20.) |
 | Minimum charge | **Parcels up to 6 kg are charged as 6 kg**, for every destination (confirmed 2026-10-28). One sentence, `business.pricing.minimumCharge`, shown wherever a per-kg rate is: the country-page price box, under the rate table (`/prices` and the homepage) and in the price FAQ answer. Don't turn it into an example total. |
@@ -195,7 +195,7 @@ This does **not** license the same words in written copy. "სწრაფი"/"
 
 **Pricing copy** (single source, reused everywhere pricing is mentioned):
 
-> ფასის გამოსათვლელად მოგვწერეთ ჩვენს Facebook გვერდზე ან დაგვიკავშირდით ნომერზე +995 551 23 15 19
+> ფასის გამოსათვლელად მოგვწერეთ ჩვენს Facebook გვერდზე ან დაგვიკავშირდით ნომერზე +995 544 406 618
 
 Store this string once in `src/content/business.ts` and import it. Do not rewrite or paraphrase it per page.
 
