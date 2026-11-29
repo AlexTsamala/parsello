@@ -19,7 +19,7 @@ export const servicesEn: Service[] = [
     seoTitle: "Sending a parcel to Europe",
     seoDescription:
       "Send a parcel to family, friends or relatives in Europe. Find out how the service works and how to start your order with Parcello.",
-    updatedAt: "2026-11-20",
+    updatedAt: "2026-11-29",
     title: "Sending a parcel to Europe",
     direction: "Georgia → Europe",
     summary:
@@ -43,7 +43,7 @@ export const servicesEn: Service[] = [
     seoTitle: "Sending a parcel to Georgia",
     seoDescription:
       "People in Greece and Poland can send a parcel to Georgia. Find out how to hand your parcel over and how long it takes to arrive.",
-    updatedAt: "2026-09-13",
+    updatedAt: "2026-11-29",
     title: "Sending a parcel to Georgia",
     direction: "Greece and Poland → Georgia",
     summary:
@@ -76,7 +76,7 @@ export const servicesEn: Service[] = [
     seoTitle: "Online shopping from Europe",
     seoDescription:
       "Buy from European online shops and receive your items in Georgia. Find out how Parcello's online shopping service works.",
-    updatedAt: "2026-09-03",
+    updatedAt: "2026-11-29",
     title: "Online shopping from Europe",
     direction: "European online shops → Georgia",
     summary:
@@ -108,7 +108,7 @@ export const servicesEn: Service[] = [
     seoTitle: "Freight transport to Europe and to Georgia",
     seoDescription:
       "Freight transport from Georgia to Europe and from Europe to Georgia — 1–2 tonnes, collected from anywhere in Georgia and delivered to the door.",
-    updatedAt: "2026-11-20",
+    updatedAt: "2026-11-29",
     title: "Commercial freight",
     direction: "Georgia ⇄ Europe",
     summary:
