@@ -47,13 +47,19 @@ const rates = [
 /** Lets the translations key their country names, so a missing one fails the build. */
 export type RateId = (typeof rates)[number]["id"];
 
+/**
+ * The primary contact, changed on 2026-11-29 (was +995 551 23 15 19). Defined
+ * once here so every sentence that quotes the number reads it from this record.
+ */
+const phone = {
+  display: "+995 544 406 618",
+  tel: "+995544406618",
+} as const;
+
 export const business = {
   name: "Parcello Georgia",
   shortName: "Parcello",
-  phone: {
-    display: "+995 551 23 15 19",
-    tel: "+995551231519",
-  },
+  phone,
 
   facebookUrl: "https://www.facebook.com/parcellogeorgia",
 
@@ -102,7 +108,7 @@ export const business = {
 
     dependsOn:
       "ღირებულება დამოკიდებულია იმაზე, თუ რომელ ქვეყანაში აგზავნით ამანათს და რა არის მისი წონა.",
-    copy: "მოგვწერეთ ქვეყანა და ამანათის დაახლოებითი წონა — ზუსტ ფასს დაგიანგარიშებთ. დაგვიკავშირდით ნომერზე +995 551 23 15 19 ან მოგვწერეთ Facebook გვერდზე.",
+    copy: `მოგვწერეთ ქვეყანა და ამანათის დაახლოებითი წონა — ზუსტ ფასს დაგიანგარიშებთ. დაგვიკავშირდით ნომერზე ${phone.display} ან მოგვწერეთ Facebook გვერდზე.`,
   },
 
   deliveryTime: "2-3 კვირა",
