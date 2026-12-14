@@ -21,19 +21,19 @@ type StaticPage = {
 const staticPages: StaticPage[] = [
   {
     path: "/",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-14",
     changeFrequency: "monthly",
     priority: 1,
   },
   {
     path: "/countries",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-14",
     changeFrequency: "monthly",
     priority: 0.9,
   },
   {
     path: "/prices",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-14",
     changeFrequency: "monthly",
     priority: 0.9,
   },
@@ -51,7 +51,7 @@ const staticPages: StaticPage[] = [
   },
   {
     path: "/faq",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-14",
     changeFrequency: "monthly",
     priority: 0.7,
   },
