@@ -10,7 +10,9 @@
  * this list is quoted on request — never estimate one (CLAUDE.md §1 rule 2).
  *
  * Norway was removed on 2026-10-27 by the business's decision, because it is
- * not in the EU. Don't add it back unless the business asks.
+ * not in the EU. Great Britain was removed on 2026-12-14, page and rate, because
+ * the business no longer sends there. Don't add either back unless the
+ * business asks.
  *
  * `id` is the country-page slug where one exists, so the price table links to
  * the page and the page shows its own rate.
@@ -39,7 +41,6 @@ const rates = [
   { id: "portugal", flag: "🇵🇹", name: "პორტუგალია", perKg: 21 },
   { id: "bulgaria", flag: "🇧🇬", name: "ბულგარეთი", perKg: 21 },
   { id: "france", flag: "🇫🇷", name: "საფრანგეთი", perKg: 21 },
-  { id: "great-britain", flag: "🇬🇧", name: "დიდი ბრიტანეთი", perKg: 24 },
   { id: "ireland", flag: "🇮🇪", name: "ირლანდია", perKg: 24 },
   { id: "malta", flag: "🇲🇹", name: "მალტა", perKg: 24 },
 ] as const;

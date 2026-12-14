@@ -27,7 +27,6 @@ const rateNames: Record<RateId, string> = {
   finland: "Finland",
   portugal: "Portugal",
   bulgaria: "Bulgaria",
-  "great-britain": "Great Britain",
   ireland: "Ireland",
 };
 
