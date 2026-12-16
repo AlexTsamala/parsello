@@ -11,6 +11,7 @@ import {
   getPost,
   posts,
   type InlineLink,
+  type ListStyle,
   type Paragraph,
 } from "@/content/blog";
 import { publicImageExists } from "@/lib/assets";
@@ -70,6 +71,66 @@ function RichText({ value }: { value: Paragraph }) {
   if (typeof value === "string") return value;
   return value.map((part, index) =>
     typeof part === "string" ? part : <TextLink key={index} {...part} />,
+  );
+}
+
+function ItemList({
+  items,
+  listStyle = "check",
+}: {
+  items: Paragraph[];
+  listStyle?: ListStyle;
+}) {
+  if (listStyle === "numbered") {
+    return (
+      <ol className="mt-5 list-decimal space-y-2.5 pl-6 marker:font-semibold marker:text-brand">
+        {items.map((item, index) => (
+          <li key={index} className="pl-1">
+            <RichText value={item} />
+          </li>
+        ))}
+      </ol>
+    );
+  }
+
+  if (listStyle === "bullet") {
+    return (
+      <ul className="mt-5 list-disc space-y-2.5 pl-6 marker:text-brand">
+        {items.map((item, index) => (
+          <li key={index} className="pl-1">
+            <RichText value={item} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <ul className="mt-5 space-y-2.5">
+      {items.map((item, index) => (
+        <li key={index} className="flex items-start gap-3">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-brand"
+          >
+            <path
+              d="m5 13 4 4L19 7"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>
+            <RichText value={item} />
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -168,31 +229,10 @@ export default async function BlogPostPage({
                 ))}
 
                 {section.list?.length ? (
-                  <ul className="mt-5 space-y-2.5">
-                    {section.list.map((item, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden="true"
-                          className="mt-0.5 shrink-0 text-brand"
-                        >
-                          <path
-                            d="m5 13 4 4L19 7"
-                            stroke="currentColor"
-                            strokeWidth="2.4"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        <span>
-                          <RichText value={item} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <ItemList
+                    items={section.list}
+                    listStyle={section.listStyle}
+                  />
                 ) : null}
 
                 {section.steps?.map((step) => (
@@ -205,6 +245,9 @@ export default async function BlogPostPage({
                         <RichText value={paragraph} />
                       </p>
                     ))}
+                    {step.list?.length ? (
+                      <ItemList items={step.list} listStyle="bullet" />
+                    ) : null}
                   </div>
                 ))}
 

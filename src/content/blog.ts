@@ -18,13 +18,24 @@ export type InlineLink = { href: string; label: string };
 /** Plain text, or text with links woven into it. */
 export type Paragraph = string | (string | InlineLink)[];
 
+/**
+ * How a list is marked. "check" (the default) reads as "yes, this is fine", so
+ * a list of restricted or merely example items takes "bullet" instead, and an
+ * ordered sequence takes "numbered".
+ */
+export type ListStyle = "check" | "bullet" | "numbered";
+
 export type BlogSection = {
   heading: string;
   body: Paragraph[];
-  /** Rendered as a checklist under the paragraphs. */
+  /** Rendered under the paragraphs, marked per `listStyle`. */
   list?: Paragraph[];
-  /** Sub-steps, each an h3 with its own paragraphs, after the list. */
-  steps?: { heading: string; body: Paragraph[] }[];
+  listStyle?: ListStyle;
+  /**
+   * Sub-steps, each an h3 with its own paragraphs, after the list. A step's
+   * `list` is always bulleted.
+   */
+  steps?: { heading: string; body: Paragraph[]; list?: Paragraph[] }[];
   /** Closing paragraphs, after the list and steps. */
   outro?: Paragraph[];
   /** Visible questions; the page also emits them as FAQPage JSON-LD. */
